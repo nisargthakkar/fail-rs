@@ -325,7 +325,7 @@ impl Action {
     }
 
     fn get_task(&self) -> Option<Task> {
-        use rand::Rng;
+        use rand::RngExt;
 
         if let Some(ref cnt) = self.count {
             let c = cnt.load(Ordering::Acquire);
@@ -333,7 +333,7 @@ impl Action {
                 return None;
             }
         }
-        if self.freq < 1f32 && !rand::thread_rng().gen_bool(f64::from(self.freq)) {
+        if self.freq < 1f32 && !rand::rng().random_bool(f64::from(self.freq)) {
             return None;
         }
         if let Some(ref ref_cnt) = self.count {
